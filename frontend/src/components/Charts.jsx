@@ -1,0 +1,12 @@
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, PieChart, Pie, Cell } from "recharts";
+
+const COLORS = ["#6759e8", "#f5a45d", "#45b89b", "#5c9de8", "#e879a5", "#9b83d8", "#8a9aa9", "#d3b45c", "#9abf76"];
+
+export function MonthlyChart({ data }) {
+  return <div className="chart-wrap"><ResponsiveContainer width="100%" height={245}><AreaChart data={data} margin={{ top: 10, right: 8, left: -18, bottom: 0 }}><defs><linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#35b995" stopOpacity={0.2}/><stop offset="95%" stopColor="#35b995" stopOpacity={0}/></linearGradient><linearGradient id="expenseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#7669e8" stopOpacity={0.18}/><stop offset="95%" stopColor="#7669e8" stopOpacity={0}/></linearGradient></defs><CartesianGrid stroke="#edf0f5" vertical={false}/><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: "#9aa2b1", fontSize: 11 }}/><YAxis axisLine={false} tickLine={false} tick={{ fill: "#9aa2b1", fontSize: 11 }} tickFormatter={v => `₹${Math.round(v / 1000)}k`}/><Tooltip formatter={v => `₹${Number(v).toLocaleString("en-IN")}`} contentStyle={{ border: "1px solid #edf0f5", borderRadius: 12, boxShadow: "0 8px 24px #1d244010" }}/><Area type="monotone" dataKey="income" stroke="#35b995" strokeWidth={2.5} fill="url(#incomeFill)"/><Area type="monotone" dataKey="expense" stroke="#7669e8" strokeWidth={2.5} fill="url(#expenseFill)"/></AreaChart></ResponsiveContainer></div>;
+}
+
+export function CategoryChart({ data }) {
+  if (!data.length) return <div className="empty-chart">Your category breakdown will appear here.</div>;
+  return <div className="category-chart"><div className="donut"><ResponsiveContainer width="100%" height={190}><PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius={57} outerRadius={82} paddingAngle={3} stroke="none">{data.map((entry, i) => <Cell key={entry.name} fill={COLORS[i % COLORS.length]}/>)}</Pie><Tooltip formatter={v => `₹${Number(v).toLocaleString("en-IN")}`}/></PieChart></ResponsiveContainer><div className="donut-label"><strong>{data.length}</strong><span>categories</span></div></div><div className="legend">{data.slice(0, 5).map((item, i) => <div className="legend-row" key={item.name}><span className="legend-dot" style={{ background: COLORS[i % COLORS.length] }}/><span>{item.name}</span><strong>₹{Math.round(item.value).toLocaleString("en-IN")}</strong></div>)}</div></div>;
+}
